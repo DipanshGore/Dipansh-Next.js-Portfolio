@@ -30,7 +30,7 @@ export function Footer() {
 
             {/* Stack Badges */}
             <div className="hidden sm:flex items-center gap-2">
-              <span className="px-2 py-1 rounded bg-zinc-900 text-zinc-400 border border-zinc-800/80">Next.js 15</span>
+              <span className="px-2 py-1 rounded bg-zinc-900 text-zinc-400 border border-zinc-800/80">Next.js 16</span>
               <span className="px-2 py-1 rounded bg-zinc-900 text-zinc-400 border border-zinc-800/80">Tailwind</span>
               <span className="px-2 py-1 rounded bg-zinc-900 text-zinc-400 border border-zinc-800/80">Vercel Edge</span>
             </div>

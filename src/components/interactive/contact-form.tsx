@@ -3,6 +3,7 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import { Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { submitContactForm } from "@/app/actions/contact";
 
@@ -11,10 +12,12 @@ function SubmitButton() {
   const { pending } = useFormStatus();
 
   return (
-    <button
+    <motion.button
       type="submit"
       disabled={pending}
-      className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold transition-all disabled:opacity-70 disabled:cursor-not-allowed active:scale-95"
+      whileHover={{ y: -1 }}
+      whileTap={{ scale: 0.97 }}
+      className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold transition-colors disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer shadow-lg shadow-emerald-950/30"
     >
       {pending ? (
         <span className="inline-flex items-center gap-2">
@@ -26,7 +29,7 @@ function SubmitButton() {
           Send Message <Send className="w-4 h-4" />
         </>
       )}
-    </button>
+    </motion.button>
   );
 }
 
@@ -91,12 +94,21 @@ export function ContactForm() {
       </div>
 
       {/* Status Messages */}
-      {state.message && (
-        <div className={`p-4 rounded-xl flex items-start gap-2 border ${state.success ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-red-500/10 border-red-500/20 text-red-400'}`}>
-          {state.success ? <CheckCircle2 className="w-5 h-5 shrink-0" /> : <AlertCircle className="w-5 h-5 shrink-0" />}
-          <p className="text-sm font-medium">{state.message}</p>
-        </div>
-      )}
+      <AnimatePresence mode="wait">
+        {state.message && (
+          <motion.div
+            key={state.message}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.25 }}
+            className={`p-4 rounded-xl flex items-start gap-2 border ${state.success ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-red-500/10 border-red-500/20 text-red-400'}`}
+          >
+            {state.success ? <CheckCircle2 className="w-5 h-5 shrink-0" /> : <AlertCircle className="w-5 h-5 shrink-0" />}
+            <p className="text-sm font-medium">{state.message}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Submit Button */}
       <div className="pt-2 flex justify-end">

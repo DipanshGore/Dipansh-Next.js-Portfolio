@@ -93,7 +93,7 @@ export default async function Image() {
           }}
         >
           <div style={{ display: "flex", color: "#d4d4d8", fontSize: 28 }}>
-            Next.js App Router
+            Next.js 16 App Router
           </div>
           <div style={{ display: "flex", color: "#3f3f46", fontSize: 28 }}>•</div>
           <div style={{ display: "flex", color: "#d4d4d8", fontSize: 28 }}>
@@ -101,7 +101,7 @@ export default async function Image() {
           </div>
           <div style={{ display: "flex", color: "#3f3f46", fontSize: 28 }}>•</div>
           <div style={{ display: "flex", color: "#d4d4d8", fontSize: 28 }}>
-            Real-Time Systems
+            AI &amp; Real-Time WebSockets
           </div>
         </div>
       </div>

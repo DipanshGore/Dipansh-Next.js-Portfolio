@@ -1,6 +1,8 @@
 // src/components/home/cta-section.tsx
 import { FileDown, Mail } from "lucide-react";
-import { Icons } from "@/components/ui/icons"; // Using your custom icons instead
+import { Icons } from "@/components/ui/icons";
+import { Reveal } from "@/components/ui/motion";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { PERSONAL_INFO } from "@/lib/data";
 import { ContactForm } from "@/components/interactive/contact-form";
 
@@ -14,7 +16,7 @@ export function CtaSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           
           {/* Left Side: The Narrative */}
-          <div>
+          <Reveal>
             <h2 className="text-sm font-mono font-bold uppercase tracking-widest text-emerald-400 mb-6">
               Let&apos;s Build Something
             </h2>
@@ -61,7 +63,7 @@ export function CtaSection() {
                   <Icons.linkedin className="w-4 h-4" /> LinkedIn
                 </a>
                 <a
-                  href="/Dipansh Gore Resume.pdf"
+                  href={PERSONAL_INFO.resumeUrl}
                   download
                   className="flex items-center gap-2 hover:text-white transition-colors"
                 >
@@ -69,13 +71,20 @@ export function CtaSection() {
                 </a>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Side: The Contact Form */}
-          <div className="p-6 sm:p-8 rounded-3xl border border-zinc-800/80 bg-zinc-900/40 backdrop-blur-md shadow-2xl">
-            <h3 className="text-xl font-bold text-white mb-6">Send a Message</h3>
-            <ContactForm />
-          </div>
+          <Reveal delay={0.1}>
+            <SpotlightCard
+              color="emerald"
+              className="p-6 sm:p-8 rounded-3xl border border-zinc-800/80 bg-zinc-900/40 backdrop-blur-md shadow-2xl"
+            >
+              <h3 className="relative z-10 text-xl font-bold text-white mb-6">Send a Message</h3>
+              <div className="relative z-10">
+                <ContactForm />
+              </div>
+            </SpotlightCard>
+          </Reveal>
 
         </div>
       </div>

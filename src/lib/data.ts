@@ -12,65 +12,79 @@ export interface Project {
 
 export const PERSONAL_INFO = {
   name: "Dipansh Gore",
-  title: "Full-Stack & MERN Engineer",
-  location: "Maharashtra, India",
+  title: "Full-Stack Developer (MERN & Next.js)",
+  location: "Maharashtra, India (Open to Relocate)",
   email: "dgore7078@gmail.com",
-  github: "https://github.com/dipanshgore",
-  linkedin: "https://linkedin.com/in/dipanshgore",
+  resumeUrl: "/Dipansh Gore Resume.pdf",
+  github: "https://github.com/DipanshGore",
+  linkedin: "https://linkedin.com/in/dipansh-gore",
   summary:
-    "Full-Stack Engineer specializing in React 19, Next.js, and real-time systems. Experienced in architecting race-condition-free state, WebSocket streaming, and scalable REST services.",
+    "Full-Stack Software Engineer specializing in Next.js 16 (App Router), React 19, Node.js, TypeScript, and real-time WebSocket architectures. Experienced in integrating Generative AI copilots (LLM APIs), managing complex state (Zustand, React Query), and deploying resilient applications on Vercel and Render.",
 };
 
 export const PROJECTS: Project[] = [
   {
+    title: "OrbitChat",
+    badge: "Real-Time AI & WebSockets",
+    tagline: "Real-Time Messaging & AI Platform with 15–35ms relay latency and 0ms optimistic UI.",
+    description:
+      "Architected an end-to-end messaging platform handling 14 Socket.io events across 4 room types, backed by 6 Prisma ORM tables, 28 REST API endpoints with cursor pagination (30 messages/batch), unread counters, voice notes, and 15MB media uploads.",
+    engineeringHighlight:
+      "Integrated OrbitBot AI via Vercel AI SDK & OpenRouter (GPT-4o-mini) to summarize 25 messages in ~2s with a <10ms offline rule-based fallback, paired with a 7-endpoint dual-layer auth pipeline (HTTP-only cookies + Bearer token persistence).",
+    tags: ["Next.js 16", "TypeScript", "Socket.io", "Prisma", "Tailwind CSS", "Vercel AI SDK"],
+    liveUrl: "https://orbitchat-seven.vercel.app",
+    githubUrl: "https://github.com/DipanshGore/orbitchat",
+  },
+  {
     title: "Product Admin Dashboard",
     badge: "Next.js App Router",
-    tagline: "High-performance admin platform with URL-synced search and state persistence.",
+    tagline: "High-performance admin platform managing 194 products across 24 categories.",
     description:
-      "Engineered an administrative dashboard maintaining 100% deep-link fidelity across pagination and multi-category filters using searchParams.",
+      "Engineered a Next.js App Router dashboard with 5 two-way synced URL parameters (page, limit, search, category, sortBy) and optimistic local React state updates across 5 CRUD & detail-view workflows against DummyJSON API.",
     engineeringHighlight:
-      "Eliminated asynchronous data race conditions during rapid typing by coupling a 400ms debounce with native AbortController cancellation signals.",
-    tags: ["Next.js", "React 19", "Tailwind CSS", "AbortController", "Vercel"],
- 
+      "Eliminated asynchronous data race conditions during rapid typing by coupling a 400ms search debounce with native AbortController cancellation of stale Axios requests.",
+    tags: ["Next.js", "Tailwind CSS", "Axios", "AbortController", "Vercel"],
+    liveUrl: "https://product-admin-dashboard-chi.vercel.app",
     githubUrl: "https://github.com/DipanshGore/product-admin-dashboard",
   },
   {
-    title: "Real-Time Chat Application",
-    badge: "Distributed WebSockets",
-    tagline: "Instant messaging infrastructure with live presence and session security.",
+    title: "AgriZONE",
+    badge: "Farm-to-Consumer MERN",
+    tagline: "Full-stack marketplace across 10 lazy-loaded React 19 pages and 28 REST endpoints.",
     description:
-      "Engineered a full-stack real-time collaboration app handling multi-client event broadcasting, live typing indicators, and media pipelines.",
+      "Architected a MERN marketplace backed by 4 Mongoose schemas on MongoDB Atlas with JWT auth, 3-role RBAC (admin, farmer, customer), bcrypt hashing, a 5 MB Multer + Cloudinary image pipeline, and ~95% hero video compression (45 MB → 2.3 MB WebM).",
     engineeringHighlight:
-      "Secured WebSocket handshakes with JWT authentication and integrated Cloudinary stream processing for zero-latency asset dispatch.",
-    tags: ["Socket.io", "Node.js", "Express", "MongoDB Atlas", "JWT", "Render"],
-    liveUrl: "https://fullstack-chat-application-ylw0.onrender.com", // Normalized URL
-    githubUrl: "https://github.com/DipanshGore/Fullstack-Chat-Application",
-  },
-  {
-    title: "Agri-Zone B2B Marketplace",
-    badge: "Multi-Role Commerce",
-    tagline: "B2B exchange engine connecting regional agricultural producers with buyers.",
-    description:
-      "Architected client-side routing across 10 distinct layouts and implemented multi-tier role-based access control (RBAC).",
-    engineeringHighlight:
-      "Designed and documented 15+ REST endpoints with custom authorization middleware for transactional order flows.",
-    tags: ["React", "Express.js", "MongoDB", "RBAC", "REST Architecture"],
+      "Engineered Razorpay checkout and COD workflows with server-side price validation, HMAC-SHA256 timing-safe signature verification, idempotency guards, and atomic MongoDB $inc stock deduction with rollback.",
+    tags: ["React 19", "Express.js", "MongoDB", "Razorpay", "Cloudinary"],
+    liveUrl: "https://agrizone-izdo.vercel.app",
     githubUrl: "https://github.com/DipanshGore/agrizone",
   },
 ];
 
 export const SKILL_GROUPS = [
   {
-    category: "Frontend & Architecture",
-    skills: ["React 19", "Next.js (App Router)", "TypeScript", "Tailwind CSS", "Zustand", "Framer Motion"],
+    category: "Frontend",
+    skills: ["React 19", "Next.js 16 (App Router, Turbopack)", "TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3"],
   },
   {
-    category: "Backend & Streaming",
-    skills: ["Node.js", "Express.js", "Socket.io (WebSockets)", "RESTful APIs", "JWT Auth"],
+    category: "Backend",
+    skills: ["Node.js", "Express.js", "RESTful APIs", "WebSockets (Socket.io)", "JWT Auth", "Razorpay", "Multer"],
   },
   {
-    category: "Databases & Cloud",
-    skills: ["MongoDB Atlas", "SQL", "Vercel", "Render", "Postman", "CI/CD Actions"],
+    category: "Databases & ORM",
+    skills: ["Prisma ORM", "Mongoose", "MongoDB", "MongoDB Atlas", "PostgreSQL", "SQLite"],
+  },
+  {
+    category: "Styling & UI",
+    skills: ["Tailwind CSS v4", "Material UI", "Bootstrap", "Asymmetric Glassmorphism", "Framer Motion"],
+  },
+  {
+    category: "State & Architecture",
+    skills: ["Zustand", "TanStack React Query", "React Hooks", "Context API", "Optimistic UI Updates"],
+  },
+  {
+    category: "AI & Developer Tools",
+    skills: ["Vercel AI SDK", "OpenRouter API (GPT-4o)", "Cloudinary", "Git/GitHub (CI/CD)", "Vercel", "Render", "Postman", "Vite"],
   },
 ];
 
@@ -120,7 +134,7 @@ export const CURRENTLY_LEARNING = [
     id: "01",
     title: "Next.js",
     focus: "App Router • Server Components • Server Actions • SSR/SSG",
-    evidence: "Building → Admin Dashboard",
+    evidence: "Built → OrbitChat & Admin Dashboard",
     link: "#projects",
   },
   {
@@ -144,7 +158,8 @@ export const CURRENTLY_LEARNING = [
   {
     id: "05",
     title: "AI-Powered Development",
-    focus: "LLM APIs • Prompt engineering • AI-assisted verification",
-    evidence: "Exploring → AI-powered Web Features",
+    focus: "Vercel AI SDK • OpenRouter (GPT-4o) • Prompt engineering • Rule-based fallbacks",
+    evidence: "Shipped → OrbitBot AI in OrbitChat",
+    link: "#projects",
   },
 ];

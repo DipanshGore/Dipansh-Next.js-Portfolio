@@ -59,7 +59,7 @@ export async function submitContactForm(
     }
 
     return { success: true, message: "Message sent successfully! I'll be in touch soon." };
-  } catch (error) {
+  } catch {
     return { success: false, message: "An unexpected error occurred." };
   }
 }
