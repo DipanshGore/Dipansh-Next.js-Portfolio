@@ -2,7 +2,6 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { motion } from "framer-motion";
 import { Search, Terminal, User, Mail } from "lucide-react";
 
 const emptySubscribe = () => () => { };
@@ -124,10 +123,9 @@ export function Navbar() {
                   }`}
               >
                 {isActive && (
-                  <motion.span
-                    layoutId="navbar-active-pill"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-lg bg-zinc-800/90 border border-emerald-500/25 shadow-[0_0_12px_rgba(16,185,129,0.12)]"
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-lg bg-zinc-800/90 border border-emerald-500/25 shadow-[0_0_12px_rgba(16,185,129,0.12)] animate-fade-in"
                   />
                 )}
                 <link.icon className={`relative z-10 w-3.5 h-3.5 ${isActive ? "text-emerald-400" : ""}`} />

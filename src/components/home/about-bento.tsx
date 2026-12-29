@@ -12,11 +12,14 @@ export function AboutBento() {
       <StaggerItem className="md:col-span-2">
         <SpotlightCard
           color="emerald"
-          className="group h-full p-6 sm:p-8 rounded-3xl border border-zinc-800/80 bg-zinc-900/30 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:border-emerald-500/30 hover:bg-zinc-900/60 hover:shadow-2xl hover:shadow-emerald-900/20 flex flex-col justify-center"
+          className="group h-full p-6 sm:p-8 rounded-3xl border border-zinc-800/80 bg-zinc-900/45 transition-all duration-500 hover:-translate-y-1 hover:border-emerald-500/30 hover:bg-zinc-900/70 hover:shadow-2xl hover:shadow-emerald-900/20 flex flex-col justify-center"
         >
           {/* Deep ambient glow layer */}
           <div className="absolute inset-0 bg-linear-to-br from-emerald-500/0 via-emerald-500/0 to-emerald-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 blur-[80px] rounded-full group-hover:bg-emerald-500/10 transition-colors duration-500" />
+          <div
+            aria-hidden="true"
+            className="absolute top-0 right-0 w-64 h-64 rounded-full bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.12),transparent_70%)] group-hover:opacity-100 opacity-70 transition-opacity duration-500 pointer-events-none"
+          />
 
           <div className="relative z-10">
             <div className="flex items-center gap-2 mb-4 text-emerald-400">
@@ -34,7 +37,7 @@ export function AboutBento() {
       <StaggerItem>
         <SpotlightCard
           color="blue"
-          className="group h-full p-6 sm:p-8 rounded-3xl border border-zinc-800/80 bg-zinc-900/30 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:border-blue-500/30 hover:bg-zinc-900/60 hover:shadow-2xl hover:shadow-blue-900/20 flex flex-col"
+          className="group h-full p-6 sm:p-8 rounded-3xl border border-zinc-800/80 bg-zinc-900/45 transition-all duration-500 hover:-translate-y-1 hover:border-blue-500/30 hover:bg-zinc-900/70 hover:shadow-2xl hover:shadow-blue-900/20 flex flex-col"
         >
           {/* Deep ambient glow layer */}
           <div className="absolute inset-0 bg-linear-to-br from-blue-500/0 via-blue-500/0 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
@@ -56,11 +59,11 @@ export function AboutBento() {
         </SpotlightCard>
       </StaggerItem>
 
-      {/* 4. Certifications & Achievements (Purple Theme) */}
-      <StaggerItem className="md:col-span-2">
+      {/* 3. Certifications & Achievements (Purple Theme) */}
+      <StaggerItem className="md:col-span-3">
         <SpotlightCard
           color="purple"
-          className="group h-full p-6 sm:p-8 rounded-3xl border border-zinc-800/80 bg-zinc-900/30 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:border-purple-500/30 hover:bg-zinc-900/60 hover:shadow-2xl hover:shadow-purple-900/20"
+          className="group h-full p-6 sm:p-8 rounded-3xl border border-zinc-800/80 bg-zinc-900/45 transition-all duration-500 hover:-translate-y-1 hover:border-purple-500/30 hover:bg-zinc-900/70 hover:shadow-2xl hover:shadow-purple-900/20"
         >
           {/* Deep ambient glow layer */}
           <div className="absolute inset-0 bg-linear-to-br from-purple-500/0 via-purple-500/0 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
@@ -80,7 +83,7 @@ export function AboutBento() {
                   <h4 className="text-sm font-bold text-zinc-200 leading-snug mb-1 group-hover/cert:text-purple-300 transition-colors duration-300">
                     {cert.name}
                   </h4>
-                  <p className="text-xs font-mono text-zinc-500 group-hover/cert:text-purple-400/70 transition-colors duration-300">
+                  <p className="text-xs font-mono text-zinc-400 group-hover/cert:text-purple-300 transition-colors duration-300">
                     {cert.issuer}
                   </p>
                 </div>

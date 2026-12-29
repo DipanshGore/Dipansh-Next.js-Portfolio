@@ -15,7 +15,7 @@ interface TrackedLinkProps {
 export function TrackedLink({ href, projectTitle, children, className, ariaLabel }: TrackedLinkProps) {
   const handleClick = () => {
     // Fire and forget the server action
-    incrementProjectView(projectTitle);
+    void incrementProjectView(projectTitle).catch(() => {});
   };
 
   return (

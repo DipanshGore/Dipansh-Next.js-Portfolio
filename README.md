@@ -1,6 +1,6 @@
-# ✦ Dipansh Gore | Full-Stack Engineering Portfolio
+# ✦ Dipansh Bhaskar Gore | Full-Stack Engineering Portfolio
 
-> A performance-driven developer portfolio built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and Framer Motion — featuring a dark Emerald/Zinc engineering aesthetic, cursor-tracking spotlight physics, and live telemetry.
+> A performance-driven developer portfolio built with Next.js 16, React 19, TypeScript, and Tailwind CSS v4 — featuring a dark Emerald/Zinc engineering aesthetic, zero-dependency CSS/DOM motion & spotlight physics, and ISR-cached live telemetry.
 
 [![Live Deployment](https://img.shields.io/badge/Live_Site-Vercel-10b981?style=for-the-badge&logo=vercel)](https://dipansh-next-js-portfolio.vercel.app)
 
@@ -10,20 +10,20 @@
 
 ## 🚀 Architecture & Features
 
-* **Motion & Spotlight Physics:** Built with Framer Motion (`MotionConfig` honoring `prefers-reduced-motion`), featuring cursor-tracking `SpotlightCard` radial hover glows, staggered scroll choreography, animated hero metric counters, and a spring-smoothed scroll progress bar.
-* **Smart Navigation & Command Palette:** Scroll-direction auto-hiding navbar with an `IntersectionObserver` active-section pill (`layoutId`), floating back-to-top button, and a global `Ctrl/Cmd + K` command menu (`cmdk`) with section jumps, live project demo shortcuts, resume download, and clipboard toast feedback.
-* **Matrix Circuit UI & Bento Grids:** Staggered SVG circuit board background, asymmetric `1 + 2` case-study showcase (**OrbitChat**, **Product Admin Dashboard**, **AgriZONE**), 6-category technical skills grid, Currently Learning bento, and About bento.
-* **Server Actions & Live Telemetry:** Upstash Redis-backed project view counters (`ViewBadge` inside `<Suspense>` + `TrackedLink` click tracking) and a Zod-validated Resend contact form using React 19 `useActionState`.
-* **SEO & Dynamic OG Images:** Dynamic `1200×630` OpenGraph image generation via `next/og` (`ImageResponse`) and `Geist` / `Geist_Mono` typography.
+* **Zero-Dependency Motion & Spotlight Physics:** Built with pure GPU-composited CSS animations, `IntersectionObserver`, and `requestAnimationFrame` (honoring `prefers-reduced-motion`) — featuring CSS-variable cursor-tracking `SpotlightCard` radial glows, staggered scroll choreography, 3D profile tilt, animated hero metric counters, and a scroll progress bar.
+* **Smart Navigation & Lazy Command Palette:** Scroll-direction auto-hiding navbar with an `IntersectionObserver` active-section pill, floating back-to-top button, and a dynamically loaded `Ctrl/Cmd + K` command menu (`cmdk` deferred until first open) with section jumps, live project demo shortcuts, resume download, and clipboard toast feedback.
+* **Matrix Circuit UI & Bento Grids:** Isolated SVG circuit board background, asymmetric `1 + 2` case-study showcase (**OrbitChat**, **AgriZONE**, **Product Admin Dashboard**), 7-category technical skills grid, Currently Learning bento, and About bento.
+* **Server Actions & ISR-Cached Telemetry:** Upstash Redis-backed project view counters (`ViewBadge` via `unstable_cache` with 1m ISR + `revalidatePath("/")` on `TrackedLink` clicks) and a Zod-validated Resend contact form using React 19 `useActionState`.
+* **SEO & Dynamic OG Images:** Dynamic `1200×630` OpenGraph image generation via `next/og` (`ImageResponse`) and `Geist` / `Geist_Mono` typography via `@theme inline`.
 
 ---
 
 ## 💻 Tech Stack
 
-* **Framework:** Next.js 16 (App Router, Turbopack)
+* **Framework:** Next.js 16 (App Router, Turbopack, ISR)
 * **Library:** React 19 & TypeScript 5
-* **Styling & Motion:** Tailwind CSS v4 & Framer Motion
-* **Command & Icons:** `cmdk` & Lucide React
+* **Styling & Motion:** Tailwind CSS v4 & native CSS / `IntersectionObserver` / rAF
+* **Command & Icons:** `cmdk` (lazy-loaded) & Lucide React
 * **Backend & Services:** Upstash Redis (`@upstash/redis`), Resend, Zod
 * **Deployment:** Vercel
 

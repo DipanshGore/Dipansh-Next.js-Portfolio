@@ -4,7 +4,6 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   CheckCircle2,
   Cpu,
@@ -20,8 +19,8 @@ import {
 import { Icons } from "@/components/ui/icons";
 import { PERSONAL_INFO, PROJECTS } from "@/lib/data";
 
-export function CommandMenu() {
-  const [open, setOpen] = useState(false);
+export function CommandMenu({ defaultOpen = false }: { defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
   const [copiedToast, setCopiedToast] = useState(false);
   const router = useRouter();
 
@@ -47,6 +46,15 @@ export function CommandMenu() {
     setTimeout(() => setCopiedToast(false), 2400);
   };
 
+  const downloadResume = () => {
+    const link = document.createElement("a");
+    link.href = PERSONAL_INFO.resumeUrl;
+    link.download = "";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  };
+
   return (
     <>
       <Command.Dialog
@@ -55,11 +63,7 @@ export function CommandMenu() {
         label="Global Command Menu"
         className="fixed top-1/2 left-1/2 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-zinc-800/90 bg-zinc-950/95 backdrop-blur-xl shadow-2xl shadow-black/70 z-50 overflow-hidden font-sans"
       >
-        <motion.div
-          initial={{ opacity: 0, scale: 0.97 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-        >
+        <div className="animate-fade-up">
           <div className="flex items-center border-b border-zinc-800 px-3" cmdk-input-wrapper="">
             <Search className="mr-2 h-4 w-4 shrink-0 text-emerald-400/80" />
             <Command.Input
@@ -73,7 +77,7 @@ export function CommandMenu() {
               No results found.
             </Command.Empty>
 
-            <Command.Group heading="Navigation" className="px-2 py-1.5 text-xs font-medium text-zinc-500">
+            <Command.Group heading="Navigation" className="px-2 py-1.5 text-xs font-medium text-zinc-400">
               <Command.Item
                 onSelect={() => runCommand(() => router.push("/"))}
                 className="relative flex cursor-pointer select-none items-center rounded-lg px-2.5 py-2 text-sm text-zinc-200 outline-none aria-selected:bg-zinc-800/90 aria-selected:text-white data-disabled:pointer-events-none data-disabled:opacity-50"
@@ -111,7 +115,7 @@ export function CommandMenu() {
               </Command.Item>
             </Command.Group>
 
-            <Command.Group heading="Live Demos" className="px-2 py-1.5 text-xs font-medium text-zinc-500 mt-2">
+            <Command.Group heading="Live Demos" className="px-2 py-1.5 text-xs font-medium text-zinc-400 mt-2">
               {PROJECTS.filter((p) => p.liveUrl).map((project) => (
                 <Command.Item
                   key={project.title}
@@ -127,7 +131,7 @@ export function CommandMenu() {
               ))}
             </Command.Group>
 
-            <Command.Group heading="Actions" className="px-2 py-1.5 text-xs font-medium text-zinc-500 mt-2">
+            <Command.Group heading="Actions" className="px-2 py-1.5 text-xs font-medium text-zinc-400 mt-2">
               <Command.Item
                 onSelect={() => runCommand(copyEmailWithToast)}
                 className="relative flex cursor-pointer select-none items-center rounded-lg px-2.5 py-2 text-sm text-zinc-200 outline-none aria-selected:bg-zinc-800/90 aria-selected:text-white"
@@ -136,7 +140,7 @@ export function CommandMenu() {
                 <span>Copy Email Address</span>
               </Command.Item>
               <Command.Item
-                onSelect={() => runCommand(() => window.open(PERSONAL_INFO.resumeUrl, "_blank"))}
+                onSelect={() => runCommand(downloadResume)}
                 className="relative flex cursor-pointer select-none items-center rounded-lg px-2.5 py-2 text-sm text-zinc-200 outline-none aria-selected:bg-zinc-800/90 aria-selected:text-white"
               >
                 <FileDown className="mr-2.5 h-4 w-4 text-zinc-400" />
@@ -144,7 +148,7 @@ export function CommandMenu() {
               </Command.Item>
             </Command.Group>
 
-            <Command.Group heading="Socials" className="px-2 py-1.5 text-xs font-medium text-zinc-500 mt-2">
+            <Command.Group heading="Socials" className="px-2 py-1.5 text-xs font-medium text-zinc-400 mt-2">
               <Command.Item
                 onSelect={() => runCommand(() => window.open(PERSONAL_INFO.github, "_blank"))}
                 className="relative flex cursor-pointer select-none items-center rounded-lg px-2.5 py-2 text-sm text-zinc-200 outline-none aria-selected:bg-zinc-800/90 aria-selected:text-white"
@@ -161,38 +165,26 @@ export function CommandMenu() {
               </Command.Item>
             </Command.Group>
           </Command.List>
-        </motion.div>
+        </div>
       </Command.Dialog>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.16 }}
-            className="fixed inset-0 z-40 bg-black/65 backdrop-blur-sm"
-            onClick={() => setOpen(false)}
-          />
-        )}
-      </AnimatePresence>
+      {open && (
+        <div
+          className="animate-fade-in fixed inset-0 z-40 bg-black/65 backdrop-blur-sm"
+          onClick={() => setOpen(false)}
+        />
+      )}
 
       {/* Clipboard copy toast notification */}
-      <AnimatePresence>
-        {copiedToast && (
-          <motion.div
-            role="status"
-            initial={{ opacity: 0, y: 16, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl border border-emerald-500/30 bg-zinc-900/95 backdrop-blur-md text-xs font-mono text-emerald-300 shadow-2xl shadow-black/60"
-          >
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-            <span>Email copied: {PERSONAL_INFO.email}</span>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {copiedToast && (
+        <div
+          role="status"
+          className="animate-fade-up fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl border border-emerald-500/30 bg-zinc-900/95 backdrop-blur-md text-xs font-mono text-emerald-300 shadow-2xl shadow-black/60"
+        >
+          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+          <span>Email copied: {PERSONAL_INFO.email}</span>
+        </div>
+      )}
     </>
   );
 }

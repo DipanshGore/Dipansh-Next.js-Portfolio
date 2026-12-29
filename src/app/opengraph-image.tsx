@@ -4,7 +4,7 @@ import { PERSONAL_INFO } from "@/lib/data";
 
 // Route segment config
 export const runtime = "nodejs";
-export const alt = "Dipansh Gore - Full-Stack Engineer Portfolio";
+export const alt = "Dipansh Bhaskar Gore - Full-Stack Developer Portfolio";
 export const size = {
   width: 1200,
   height: 630,
@@ -61,7 +61,7 @@ export default async function Image() {
 
         <h1
           style={{
-            fontSize: 96,
+            fontSize: 78,
             fontWeight: 900,
             color: "white",
             margin: 0,

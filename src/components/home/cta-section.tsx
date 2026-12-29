@@ -10,7 +10,10 @@ export function CtaSection() {
   return (
     <section id="contact" className="py-24 relative overflow-hidden">
       {/* Subtle background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl h-100 bg-emerald-500/5 blur-[120px] rounded-full pointer-events-none" />
+      <div
+        aria-hidden="true"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl h-100 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(16,185,129,0.09),transparent_70%)] pointer-events-none"
+      />
 
       <div className="max-w-6xl mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -35,8 +38,8 @@ export function CtaSection() {
 
             {/* Social / Direct Links */}
             <div className="flex flex-col gap-4 text-sm font-mono text-zinc-400">
-              <a 
-                href={`mailto:${PERSONAL_INFO.email}`} 
+              <a
+                href={`mailto:${PERSONAL_INFO.email}`}
                 className="flex items-center gap-3 hover:text-emerald-400 transition-colors w-fit"
               >
                 <div className="p-2 rounded-lg bg-zinc-900/50 border border-zinc-800">
@@ -77,7 +80,7 @@ export function CtaSection() {
           <Reveal delay={0.1}>
             <SpotlightCard
               color="emerald"
-              className="p-6 sm:p-8 rounded-3xl border border-zinc-800/80 bg-zinc-900/40 backdrop-blur-md shadow-2xl"
+              className="p-6 sm:p-8 rounded-3xl border border-zinc-800/80 bg-zinc-900/55 shadow-2xl"
             >
               <h3 className="relative z-10 text-xl font-bold text-white mb-6">Send a Message</h3>
               <div className="relative z-10">

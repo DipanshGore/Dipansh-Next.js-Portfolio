@@ -3,7 +3,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
-import { CommandMenu } from "@/components/interactive/command-menu";
+import { CommandMenuLoader } from "@/components/interactive/command-menu-loader";
 import { ScrollToTop } from "@/components/interactive/scroll-to-top";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
@@ -23,9 +23,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://dipansh-next-js-portfolio.vercel.app"),
-  title: "Dipansh Gore | Full-Stack Developer",
+  title: "Dipansh Bhaskar Gore | Full-Stack Developer",
   description:
-    "Full-Stack Software Engineer specializing in Next.js 16, React 19, TypeScript, real-time WebSocket systems, and Generative AI integrations.",
+    "Full-Stack Software Engineer specializing in Next.js (App Router), React 19, Node.js, TypeScript, real-time WebSocket applications, and LLM-powered features.",
 };
 
 export default function RootLayout({
@@ -59,7 +59,7 @@ export default function RootLayout({
           <Footer />
 
           {/* Command Menu & Back to Top */}
-          <CommandMenu />
+          <CommandMenuLoader />
           <ScrollToTop />
         </MotionProvider>
       </body>

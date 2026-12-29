@@ -1,25 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --background: #09090b;
+  --foreground: #f4f4f5;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
 }
 
 /* Command Menu (cmdk) base styles */
@@ -48,8 +44,89 @@ body {
   animation: circuit-flow 6s linear infinite;
 }
 
+/* Native GPU-composited reveal & stagger transitions (zero JS animation library) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 20px), 0);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.stagger-item {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stagger-group[data-visible="true"] .stagger-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.stagger-group[data-visible="true"] .stagger-item:nth-child(2) { transition-delay: 80ms; }
+.stagger-group[data-visible="true"] .stagger-item:nth-child(3) { transition-delay: 160ms; }
+.stagger-group[data-visible="true"] .stagger-item:nth-child(4) { transition-delay: 240ms; }
+.stagger-group[data-visible="true"] .stagger-item:nth-child(5) { transition-delay: 320ms; }
+.stagger-group[data-visible="true"] .stagger-item:nth-child(6) { transition-delay: 400ms; }
+.stagger-group[data-visible="true"] .stagger-item:nth-child(7) { transition-delay: 480ms; }
+
+@keyframes hero-rise {
+  from {
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-rise {
+  animation: hero-rise 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.16s ease-out both;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-circuit-flow {
+  .animate-circuit-flow,
+  .animate-hero-rise,
+  .animate-fade-in,
+  .animate-fade-up {
     animation: none;
+  }
+
+  .reveal,
+  .stagger-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

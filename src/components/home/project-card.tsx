@@ -17,7 +17,7 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
     <article className="h-full">
       <SpotlightCard
         color="emerald"
-        className={`group h-full rounded-2xl border transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between backdrop-blur-md hover:-translate-y-0.5 ${
+        className={`group h-full rounded-2xl border transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-0.5 ${
           featured
             ? "border-emerald-500/30 bg-linear-to-br from-zinc-900/90 via-zinc-900/50 to-emerald-950/20 shadow-xl shadow-emerald-950/20 hover:border-emerald-500/50"
             : "border-zinc-800/90 bg-zinc-900/40 hover:border-zinc-700 hover:bg-zinc-900/80 hover:shadow-lg hover:shadow-black/40"
@@ -75,9 +75,16 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
         </div>
 
         {/* Title & Description */}
-        <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight group-hover:text-emerald-400 transition-colors">
-          {project.title}
-        </h3>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight group-hover:text-emerald-400 transition-colors">
+            {project.title}
+          </h3>
+          {project.date && (
+            <span className="text-[11px] font-mono text-zinc-400">
+              {project.date}
+            </span>
+          )}
+        </div>
         <p className="mt-1.5 text-sm font-medium text-zinc-400 font-mono">{project.tagline}</p>
         <p className="mt-4 text-sm text-zinc-300 leading-relaxed">{project.description}</p>
 

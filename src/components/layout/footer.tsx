@@ -1,4 +1,6 @@
 // src/components/layout/footer.tsx
+import { PERSONAL_INFO } from "@/lib/data";
+
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -10,15 +12,15 @@ export function Footer() {
           {/* Left: Brand & Copyright */}
           <div className="flex flex-col items-center md:items-start gap-1.5">
             <span className="text-sm font-bold text-zinc-300 tracking-widest uppercase">
-              Dipansh Gore
+              {PERSONAL_INFO.name}
             </span>
-            <p className="text-xs font-mono text-zinc-500">
+            <p className="text-xs font-mono text-zinc-400">
               © {currentYear} • Full-Stack Engineer
             </p>
           </div>
 
           {/* Right: Infrastructure & Tech Stack */}
-          <div className="flex flex-col sm:flex-row items-center gap-4 text-xs font-mono text-zinc-500">
+          <div className="flex flex-col sm:flex-row items-center gap-4 text-xs font-mono text-zinc-400">
             {/* Live Status Indicator */}
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900/50 border border-zinc-800">
               <span className="relative flex h-2 w-2">

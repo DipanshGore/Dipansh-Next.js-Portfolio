@@ -3,7 +3,6 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
-import { AnimatePresence, motion } from "framer-motion";
 import { Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { submitContactForm } from "@/app/actions/contact";
 
@@ -12,12 +11,10 @@ function SubmitButton() {
   const { pending } = useFormStatus();
 
   return (
-    <motion.button
+    <button
       type="submit"
       disabled={pending}
-      whileHover={{ y: -1 }}
-      whileTap={{ scale: 0.97 }}
-      className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold transition-colors disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer shadow-lg shadow-emerald-950/30"
+      className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 hover:-translate-y-px active:scale-[0.97] text-zinc-950 font-bold transition-all disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer shadow-lg shadow-emerald-950/30"
     >
       {pending ? (
         <span className="inline-flex items-center gap-2">
@@ -29,7 +26,7 @@ function SubmitButton() {
           Send Message <Send className="w-4 h-4" />
         </>
       )}
-    </motion.button>
+    </button>
   );
 }
 
@@ -57,7 +54,7 @@ export function ContactForm() {
             type="text"
             id="name"
             name="name"
-            placeholder="John Doe"
+            placeholder="Enter your name"
             required
             className="w-full bg-zinc-900/50 border border-zinc-800 rounded-xl px-4 py-3 text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all"
           />
@@ -71,7 +68,7 @@ export function ContactForm() {
             type="email"
             id="email"
             name="email"
-            placeholder="john@example.com"
+            placeholder="name@gmail.com"
             required
             className="w-full bg-zinc-900/50 border border-zinc-800 rounded-xl px-4 py-3 text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all"
           />
@@ -94,21 +91,15 @@ export function ContactForm() {
       </div>
 
       {/* Status Messages */}
-      <AnimatePresence mode="wait">
-        {state.message && (
-          <motion.div
-            key={state.message}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.25 }}
-            className={`p-4 rounded-xl flex items-start gap-2 border ${state.success ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-red-500/10 border-red-500/20 text-red-400'}`}
-          >
-            {state.success ? <CheckCircle2 className="w-5 h-5 shrink-0" /> : <AlertCircle className="w-5 h-5 shrink-0" />}
-            <p className="text-sm font-medium">{state.message}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {state.message && (
+        <div
+          key={state.message}
+          className={`animate-fade-up p-4 rounded-xl flex items-start gap-2 border ${state.success ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-red-500/10 border-red-500/20 text-red-400'}`}
+        >
+          {state.success ? <CheckCircle2 className="w-5 h-5 shrink-0" /> : <AlertCircle className="w-5 h-5 shrink-0" />}
+          <p className="text-sm font-medium">{state.message}</p>
+        </div>
+      )}
 
       {/* Submit Button */}
       <div className="pt-2 flex justify-end">

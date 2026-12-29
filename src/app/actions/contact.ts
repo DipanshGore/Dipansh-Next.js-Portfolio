@@ -4,8 +4,6 @@
 import { z } from "zod";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 // 1. Define strict validation rules
 const contactSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
@@ -44,7 +42,16 @@ export async function submitContactForm(
 
   const { name, email, message } = validatedFields.data;
 
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    return {
+      success: false,
+      message: "Email service is not configured yet. Please reach out via email directly.",
+    };
+  }
+
   try {
+    const resend = new Resend(apiKey);
     // 3. Dispatch Email via Resend
     const { error } = await resend.emails.send({
       from: "Portfolio Contact <onboarding@resend.dev>", // Default testing domain

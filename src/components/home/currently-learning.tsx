@@ -34,7 +34,7 @@ export function CurrentlyLearning() {
           >
             <SpotlightCard
               color="emerald"
-              className="group h-full flex flex-col p-6 rounded-2xl border border-zinc-800/80 bg-zinc-900/30 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-900/60 hover:border-emerald-500/50 hover:shadow-lg hover:shadow-emerald-900/20"
+              className="group h-full flex flex-col p-6 rounded-2xl border border-zinc-800/80 bg-zinc-900/45 transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-900/70 hover:border-emerald-500/50 hover:shadow-lg hover:shadow-emerald-900/20"
             >
               {/* Top Header */}
               <div className="relative z-10 flex items-center justify-between mb-4">
@@ -42,7 +42,7 @@ export function CurrentlyLearning() {
                   {iconMap[item.id]}
                   <h3 className="text-lg font-bold text-white tracking-tight">{item.title}</h3>
                 </div>
-                <span className="text-xs font-mono font-bold text-zinc-600 group-hover:text-emerald-500/40 transition-colors">
+                <span className="text-xs font-mono font-bold text-zinc-400 group-hover:text-emerald-400/80 transition-colors">
                   {item.id}
                 </span>
               </div>
@@ -54,7 +54,7 @@ export function CurrentlyLearning() {
 
               {/* Evidence / Action Footer (Pushes to bottom) */}
               <div className="relative z-10 mt-auto pt-4 border-t border-zinc-800/60 flex items-center justify-between">
-                <span className="text-xs font-mono font-semibold text-zinc-500 group-hover:text-emerald-400 transition-colors flex items-center gap-2">
+                <span className="text-xs font-mono font-semibold text-zinc-400 group-hover:text-emerald-400 transition-colors flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-zinc-700 group-hover:bg-emerald-500 transition-colors" />
                   {item.evidence}
                 </span>

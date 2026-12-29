@@ -1,6 +1,6 @@
 // src/components/interactive/view-badge.tsx
 import { Eye } from "lucide-react";
-import { getProjectViews } from "@/app/actions/views";
+import { getProjectViews } from "@/lib/views";
 
 export async function ViewBadge({ title }: { title: string }) {
   // Fetches securely on the server during render

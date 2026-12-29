@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    qualities: [75, 95], // Explicitly authorize 95% quality
+    qualities: [75, 85],
   },
 };
 
